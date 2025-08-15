@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Login System</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div id="container"
+        class="min-h-screen flex items-center justify-center bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
+        <div id="login-box"
+            class="flex text-xl p-8 my-3 mx-2 border border-purple-900 rounded bg-gradient-to-r from-indigo-400 from-10% via-sky-500 via-30% to-emerald-500 to-90%">
+            <form onsubmit="return login(event)">
+                <h2 class="text-2xl font-purple-500 text-center my-4">Login System</h2>
+
+                <label for="username" class="text-sm">Username</label><br>
+                <input type="text" id="username" class="border border-black rounded px-2">
+                <br>
+
+                <label for="password" class="text-sm">Password</label><br>
+                <input type="password" id="password" class="border border-black rounded px-2">
+                <br>
+
+                <div class="flex justify-between mx-5">
+                    <button type="submit"
+                        class="font-medium border px-2 rounded mt-3 hover:bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">Submit</button>
+                    <button type="reset"
+                        class="font-medium border px-2 rounded mt-3 hover:bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const credentials = {
+            username: "rao",
+            pass: "pass"
+        };
+
+        function login(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            if (username === credentials.username && password === credentials.pass) {
+                document.getElementById("container").innerHTML = `
+                    <div class="w-full h-full flex flex-col items-center justify-center min-h-screen bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-3xl font-bold text-center px-4">
+                        <p>Behold — the triumphant resurgence of Mahesh into the realm of coding!</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById("container").innerHTML = `<div class= " min-h-screen w-full flex flex-col items-center justify-center min-h-screen bg-gradient-to-r from-pink-500 via-indigo-500 to-purple-500 text-white text-3xl font-bold text-center px-4">
+                    <p>Incorrect username and password</p>
+                    <button  class="font-medium border px-2 rounded mt-3 hover:bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" onclick="loginPage()">Login again</button>
+                    </div>`
+            }
+        }
+
+        const originalLoginForm = document.getElementById("container").innerHTML;
+
+        function loginPage() {
+            document.getElementById("container").innerHTML = originalLoginForm;
+        }
+    </script>
+</body>
+
+</html>
